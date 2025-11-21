@@ -1,0 +1,129 @@
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #5DECB5 0%, #3DCFA0 100%);
+  padding: var(--spacing);
+}
+
+.auth-card {
+  background-color: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--spacing-xl);
+  width: 100%;
+  max-width: 500px;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.auth-logo {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  color: #5DECB5;
+}
+
+.auth-header h2 {
+  margin-bottom: var(--spacing-sm);
+  color: var(--gray-900);
+}
+
+.auth-header p {
+  color: var(--gray-600);
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.auth-form {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: var(--spacing-sm);
+}
+
+.auth-footer {
+  text-align: center;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--gray-200);
+}
+
+.auth-footer p {
+  margin: 0;
+  color: var(--gray-600);
+  font-size: 0.875rem;
+}
+
+.auth-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* Mensagem de Erro */
+.error-message {
+  background-color: #fee;
+  border: 2px solid #f44;
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: var(--spacing-md);
+  color: #c00;
+  font-weight: 600;
+  text-align: center;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.input-error {
+  border-color: #f44 !important;
+  background-color: #fff5f5 !important;
+}
+
+.input-error:focus {
+  border-color: #f44 !important;
+  box-shadow: 0 0 0 3px rgba(244, 68, 68, 0.1) !important;
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: var(--spacing-lg);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
