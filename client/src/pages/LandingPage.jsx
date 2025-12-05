@@ -60,21 +60,6 @@ const LandingPage = () => {
                 Já tenho conta
               </Link>
             </div>
-
-            <div className="hero-stats">
-              <div className="stat-item">
-                <span className="stat-number">100%</span>
-                <span className="stat-label">Seguro</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">24/7</span>
-                <span className="stat-label">Disponível</span>
-              </div>
-              <div className="stat-item">
-                <span className="stat-number">0</span>
-                <span className="stat-label">Conflitos</span>
-              </div>
-            </div>
           </div>
 
           <div className="hero-right">

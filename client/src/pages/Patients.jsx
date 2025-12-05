@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { patientService } from '../services/api';
 import { toast } from 'react-toastify';
+import { useAuth } from '../context/AuthContext';
 import './Patients.css';
 
 const Patients = () => {
+  const { user } = useAuth();
   const [patients, setPatients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -17,6 +19,10 @@ const Patients = () => {
     alergias: '',
   });
 
+  // Texto dinâmico baseado no role
+  const patientLabel = user?.role === 'RESPONSIBLE' ? 'Dependente' : 'Paciente';
+  const patientsLabel = user?.role === 'RESPONSIBLE' ? 'Dependentes' : 'Pacientes';
+
   useEffect(() => {
     loadPatients();
   }, []);
@@ -27,7 +33,7 @@ const Patients = () => {
       setPatients(response.data);
     } catch (error) {
       console.error('Erro ao carregar pacientes:', error);
-      toast.error('Erro ao carregar pacientes');
+      toast.error(`Erro ao carregar ${patientsLabel.toLowerCase()}`);
     } finally {
       setLoading(false);
     }
@@ -76,32 +82,32 @@ const Patients = () => {
     try {
       if (editingPatient) {
         await patientService.update(editingPatient.id, formData);
-        toast.success('Paciente atualizado com sucesso!');
+        toast.success(`${patientLabel} atualizado com sucesso!`);
       } else {
         await patientService.create(formData);
-        toast.success('Paciente cadastrado com sucesso!');
+        toast.success(`${patientLabel} cadastrado com sucesso!`);
       }
 
       handleCloseModal();
       loadPatients();
     } catch (error) {
       console.error('Erro ao salvar paciente:', error);
-      toast.error(error.response?.data?.message || 'Erro ao salvar paciente');
+      toast.error(error.response?.data?.message || `Erro ao salvar ${patientLabel.toLowerCase()}`);
     }
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('Tem certeza que deseja remover este paciente?')) {
+    if (!window.confirm(`Tem certeza que deseja remover este ${patientLabel.toLowerCase()}?`)) {
       return;
     }
 
     try {
       await patientService.delete(id);
-      toast.success('Paciente removido com sucesso!');
+      toast.success(`${patientLabel} removido com sucesso!`);
       loadPatients();
     } catch (error) {
       console.error('Erro ao remover paciente:', error);
-      toast.error('Erro ao remover paciente');
+      toast.error(`Erro ao remover ${patientLabel.toLowerCase()}`);
     }
   };
 
@@ -128,11 +134,11 @@ const Patients = () => {
     <div className="patients-page">
       <div className="page-header">
         <div>
-          <h2>👶 Meus Pacientes</h2>
-          <p>Gerencie os dados dos seus pacientes</p>
+          <h2>👶 Meus {patientsLabel}</h2>
+          <p>Gerencie os dados dos seus {patientsLabel.toLowerCase()}</p>
         </div>
         <button className="btn btn-primary" onClick={() => handleOpenModal()}>
-          Adicionar Paciente
+          Adicionar {patientLabel}
         </button>
       </div>
 
@@ -201,9 +207,9 @@ const Patients = () => {
         </div>
       ) : (
         <div className="empty-state card">
-          <p>😊 Você ainda não tem pacientes cadastrados.</p>
+          <p>😊 Você ainda não tem {patientsLabel.toLowerCase()} cadastrados.</p>
           <button className="btn btn-primary mt" onClick={() => handleOpenModal()}>
-            Cadastrar Primeiro Paciente
+            Cadastrar Primeiro {patientLabel}
           </button>
         </div>
       )}
@@ -213,7 +219,7 @@ const Patients = () => {
         <div className="modal-overlay" onClick={handleCloseModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>{editingPatient ? 'Editar Paciente' : 'Novo Paciente'}</h3>
+              <h3>{editingPatient ? `Editar ${patientLabel}` : `Novo ${patientLabel}`}</h3>
               <button className="modal-close" onClick={handleCloseModal}>
                 ✕
               </button>

@@ -40,7 +40,7 @@ const Layout = () => {
                     Minhas Consultas
                   </Link>
                   <Link to="/app/patients" className="nav-link">
-                    Meus Pacientes
+                    Meus Dependentes
                   </Link>
                 </>
               )}

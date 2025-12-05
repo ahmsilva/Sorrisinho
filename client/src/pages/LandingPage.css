@@ -196,6 +196,7 @@
   top: 50%;
   right: 5%;
   animation-delay: 0.5s;
+  z-index: 1;
 }
 
 .floating-card.card-3 {
@@ -231,7 +232,7 @@
   transform: translate(-50%, -50%);
   display: flex;
   gap: 3rem;
-  z-index: 1;
+  z-index: 3;
 }
 
 .dentist-icon,
@@ -243,6 +244,8 @@
 
 .patient-icon {
   animation-delay: 0.5s;
+  position: relative;
+  z-index: 10;
 }
 
 /* Waves Animation */
