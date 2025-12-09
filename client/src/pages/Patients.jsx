@@ -14,7 +14,6 @@ const Patients = () => {
     nome: '',
     data_nascimento: '',
     genero: '',
-    cpf: '',
     observacoes: '',
     alergias: '',
   });
@@ -46,7 +45,6 @@ const Patients = () => {
         nome: patient.nome,
         data_nascimento: patient.data_nascimento.split('T')[0],
         genero: patient.genero || '',
-        cpf: patient.cpf || '',
         observacoes: patient.observacoes || '',
         alergias: patient.alergias || '',
       });
@@ -56,7 +54,6 @@ const Patients = () => {
         nome: '',
         data_nascimento: '',
         genero: '',
-        cpf: '',
         observacoes: '',
         alergias: '',
       });
@@ -274,21 +271,6 @@ const Patients = () => {
                     <option value="OUTRO">Outro</option>
                   </select>
                 </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="cpf" className="form-label">
-                  CPF
-                </label>
-                <input
-                  type="text"
-                  id="cpf"
-                  name="cpf"
-                  className="form-input"
-                  value={formData.cpf}
-                  onChange={handleChange}
-                  placeholder="123.456.789-00"
-                />
               </div>
 
               <div className="form-group">
