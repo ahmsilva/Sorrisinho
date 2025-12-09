@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: meu-mysql-gratis
+    env: docker
+    plan: free
+    region: sao_paulo # Ou a região de sua preferência
+    envVars:
+      - key: MYSQL_ROOT_PASSWORD
+        value: 1234
+      - key: MYSQL_DATABASE
+        value: o_sorrisinho
